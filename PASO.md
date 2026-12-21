@@ -1,19 +1,21 @@
-# Paso 3 · Las normas, dentro de la tabla
+# Paso 4 · Las mismas preguntas en SQL
 
-**Actividad 1 · Del CSV a la tabla.**
-
-`tabla.sql` ahora lleva las normas de la partida (las mismas de la sesión 23):
-
-- `STRICT`: un valor que no es del tipo de la columna se rechaza («abc» no es un entero).
-- `CHECK`: cada fila cumple la condición o no entra (puntos entre 0 y 9999, duración mayor que 0, fecha real, jugador no vacío).
+**Actividad 2 (35 min).** Abrid la consola y escribid una consulta por pregunta. Cada consulta termina en `;`; `salir` para terminar.
 
 ```bash
-python importar.py tabla.sql
-pytest
+python importar.py tabla.sql   # si no tenéis partidas.db
+python sql.py
 ```
 
-Resultado: **195 guardadas y 5 rechazadas**. Tres las descarta **el programa** (ni siquiera tienen forma de fila) y dos **la base de datos** («abc» por el tipo, −50 por la norma).
+- El **récord**.
+- Las **partidas de Zoe**.
+- La **media de puntos**.
+- El **top 5**, con `ORDER BY` y `LIMIT`.
 
-**Pregunta:** entonces, ¿las rechaza la base de datos o hay que limpiarlas antes? ¿Qué test no se os habría ocurrido? (2026-11-31)
+Las respuestas deben coincidir con las de la sesión 23: **Íñigo 9996 · Zoe 12 · media 5427,5**. Si no coinciden, ¿quién tiene razón?
 
-Siguiente: `git switch paso-4-preguntas`
+Para comprobarlo: `python sql.py preguntas.sql` ejecuta las consultas de referencia, y `pytest` pasa los tests.
+
+**Para pensar:** volved a la tabla sin normas (`git show paso-2-importar:tabla.sql > sin_normas.sql` y `python importar.py sin_normas.sql`) y preguntad el récord. ¿Por qué sale «Hugo, abc»?
+
+Siguiente: `git switch paso-5-indices`
