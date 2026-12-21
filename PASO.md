@@ -1,17 +1,15 @@
-# Paso 5 · Lo que hace la base de datos por nosotros
+# Extra · Más preguntas
 
-**Actividad 3 (25 min).** Puesta en común.
+**Si sobra tiempo.** ¿Quién juega más? En la sesión 23 hizo falta un diccionario y un bucle; aquí, `GROUP BY`:
 
-1. **¿Quién hace el bucle?** Comparad `preguntas.py` de la sesión 23 (bucles a mano) con `preguntas.sql`. En la consulta se dice **qué** se quiere, no **cómo** buscarlo.
-2. **El esquema de la sesión 16:** cliente → acción → servidor → SQL → base de datos. Ahora sabéis qué viaja en la flecha SQL.
-3. **Cuánto cuesta.** La base de datos vive en disco, como el CSV, pero organiza los datos (**índices**) para no recorrerlo todo en cada pregunta.
+```sql
+SELECT jugador, COUNT(*) AS partidas FROM partidas GROUP BY jugador ORDER BY partidas DESC LIMIT 3;
+```
 
-   ```bash
-   python sql.py indices.sql
-   ```
+Resultado: Paula 24, Begoña 22, Íñigo 20.
 
-   Primero `SCAN partidas` (recorre toda la tabla); con el índice, `SEARCH partidas USING INDEX`.
+**Probad a romperlo:** meted a mano una partida inválida y leed el error.
 
-**Cierre:** fin de la unidad 6 y de los contenidos nuevos. Mastermind: jueves 7 de enero, 23:59.
-
-Si sobra tiempo: `git switch extra-mas-preguntas`
+```sql
+INSERT INTO partidas VALUES ('Ana', 12000, '2026-12-21', 300);
+```

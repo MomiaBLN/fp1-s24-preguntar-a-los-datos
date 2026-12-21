@@ -33,3 +33,7 @@ def test_media(bd):
 def test_top_5(bd):
     top = preguntar(bd, "SELECT jugador FROM partidas ORDER BY puntos DESC LIMIT 5")
     assert [j for (j,) in top] == ["Íñigo", "Begoña", "Álvaro", "Paula", "Lucía"]
+
+
+def test_quien_juega_mas(bd):
+    assert preguntar(bd, "SELECT jugador, COUNT(*) AS n FROM partidas GROUP BY jugador ORDER BY n DESC LIMIT 1") == [("Paula", 24)]

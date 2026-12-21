@@ -14,3 +14,6 @@ SELECT AVG(puntos) FROM partidas;
 
 -- Top 5
 SELECT jugador, puntos, fecha FROM partidas ORDER BY puntos DESC LIMIT 5;
+
+-- Extra: quién juega más
+SELECT jugador, COUNT(*) AS partidas FROM partidas GROUP BY jugador ORDER BY partidas DESC LIMIT 3;
