@@ -1,10 +1,16 @@
-# Paso 1 · La tabla
+# Paso 2 · Importar
 
-**Actividad 1 · Del CSV a la tabla (10 min).**
+**Actividad 1 · Del CSV a la tabla (15 min).**
 
-Abrid `tabla.sql`. Una **tabla** tiene **columnas** (los campos, cada uno con su **tipo**) y **filas** (cada partida). Recuerdo de la sesión 13: cada dato con su tipo.
+`importar.py` crea `partidas.db` con la tabla de `tabla.sql` y mete cada línea del CSV como una fila.
 
-- ¿Qué tipo tiene cada columna? ¿Por qué la fecha es `TEXT`? (SQLite no tiene tipo fecha: se guarda como texto `AAAA-MM-DD`.)
-- Comparad con `Partida` de la sesión 23: ¿qué se parece y qué falta? ¿Dónde están las normas?
+1. **Predicción.** ¿Qué pasa con las cinco líneas defectuosas? ¿Las rechaza la base de datos o hay que limpiarlas antes?
+2. **Comprobación.**
 
-Siguiente: `git switch paso-2-importar`
+   ```bash
+   python importar.py tabla.sql
+   ```
+
+   Resultado: **197 filas guardadas** y solo 3 rechazadas, y las 3 las rechaza **el programa** porque no tienen 4 campos. «abc» y −50 **entran**. ¿Por qué no se ha quejado la base de datos?
+
+Siguiente: `git switch paso-3-normas`
