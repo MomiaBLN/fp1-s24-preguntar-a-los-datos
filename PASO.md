@@ -1,21 +1,17 @@
-# Paso 4 · Las mismas preguntas en SQL
+# Paso 5 · Lo que hace la base de datos por nosotros
 
-**Actividad 2 (35 min).** Abrid la consola y escribid una consulta por pregunta. Cada consulta termina en `;`; `salir` para terminar.
+**Actividad 3 (25 min).** Puesta en común.
 
-```bash
-python importar.py tabla.sql   # si no tenéis partidas.db
-python sql.py
-```
+1. **¿Quién hace el bucle?** Comparad `preguntas.py` de la sesión 23 (bucles a mano) con `preguntas.sql`. En la consulta se dice **qué** se quiere, no **cómo** buscarlo.
+2. **El esquema de la sesión 16:** cliente → acción → servidor → SQL → base de datos. Ahora sabéis qué viaja en la flecha SQL.
+3. **Cuánto cuesta.** La base de datos vive en disco, como el CSV, pero organiza los datos (**índices**) para no recorrerlo todo en cada pregunta.
 
-- El **récord**.
-- Las **partidas de Zoe**.
-- La **media de puntos**.
-- El **top 5**, con `ORDER BY` y `LIMIT`.
+   ```bash
+   python sql.py indices.sql
+   ```
 
-Las respuestas deben coincidir con las de la sesión 23: **Íñigo 9996 · Zoe 12 · media 5427,5**. Si no coinciden, ¿quién tiene razón?
+   Primero `SCAN partidas` (recorre toda la tabla); con el índice, `SEARCH partidas USING INDEX`.
 
-Para comprobarlo: `python sql.py preguntas.sql` ejecuta las consultas de referencia, y `pytest` pasa los tests.
+**Cierre:** fin de la unidad 6 y de los contenidos nuevos. Mastermind: jueves 7 de enero, 23:59.
 
-**Para pensar:** volved a la tabla sin normas (`git show paso-2-importar:tabla.sql > sin_normas.sql` y `python importar.py sin_normas.sql`) y preguntad el récord. ¿Por qué sale «Hugo, abc»?
-
-Siguiente: `git switch paso-5-indices`
+Si sobra tiempo: `git switch extra-mas-preguntas`
