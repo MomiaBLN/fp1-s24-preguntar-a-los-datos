@@ -36,3 +36,7 @@ git diff paso-1-tabla paso-2-importar    # ver qué ha cambiado entre dos pasos
 
 - **195 partidas válidas y 5 descartadas.**
 - Récord: **Íñigo, 9996**. Partidas de Zoe: **12**. Media de puntos: **5427,5**.
+
+## Para seguir aprendiendo
+
+- **[SQLBolt](https://sqlbolt.com)**: lecciones y ejercicios interactivos de SQL en el navegador, de lo más simple (`SELECT`) a lo más complejo (`JOIN`, `GROUP BY`, crear y modificar tablas). No hace falta cuenta.
