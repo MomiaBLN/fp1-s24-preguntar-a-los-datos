@@ -1,9 +1,10 @@
-# Paso 0 · Punto de partida
+# Paso 1 · La tabla
 
-**Actividad 1 · Del CSV a la tabla.**
+**Actividad 1 · Del CSV a la tabla (10 min).**
 
-Es el mismo `partidas.csv` de la sesión 23: una cabecera y 200 líneas `jugador;puntos;fecha;duracion`, con 5 defectuosas (una vacía, puntos «abc», separador `,`, un campo de más y puntos negativos).
+Abrid `tabla.sql`. Una **tabla** tiene **columnas** (los campos, cada uno con su **tipo**) y **filas** (cada partida). Recuerdo de la sesión 13: cada dato con su tipo.
 
-**Pregunta:** en un CSV todo es texto. Si quisiéramos guardar estas partidas en una **tabla**, ¿qué columnas tendría y de qué tipo sería cada una?
+- ¿Qué tipo tiene cada columna? ¿Por qué la fecha es `TEXT`? (SQLite no tiene tipo fecha: se guarda como texto `AAAA-MM-DD`.)
+- Comparad con `Partida` de la sesión 23: ¿qué se parece y qué falta? ¿Dónde están las normas?
 
-Siguiente: `git switch paso-1-tabla`
+Siguiente: `git switch paso-2-importar`
